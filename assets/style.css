@@ -324,3 +324,13 @@ h2 { font-size: clamp(1.9rem, 4vw, 2.9rem); font-weight: 700; max-width: 24ch; }
 .steps li.done::before { background: var(--ok); border-color: var(--ok); box-shadow: 0 0 10px var(--ok-glow); }
 .steps li.open::before { border-style: dashed; border-color: var(--accent); }
 .card p strong { color: var(--text); font-weight: 600; }
+
+/* Compact "Also on GitHub" list under the project cards */
+.more { margin-top: 28px; padding: 22px 26px; background: var(--surface); border: 1px solid var(--line); }
+.more-title { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); padding-bottom: 12px; border-bottom: 2px solid var(--accent); margin-bottom: 4px; }
+.more-list li { display: grid; grid-template-columns: minmax(200px, 300px) 1fr; gap: 6px 28px; padding: 14px 0; border-bottom: 1px dotted var(--line-2); align-items: baseline; }
+.more-list li:last-child { border-bottom: 0; padding-bottom: 4px; }
+.more-list a { font-weight: 600; transition: color .15s, text-shadow .15s; }
+.more-list a:hover { color: var(--accent); text-shadow: 0 0 14px var(--glow-soft); }
+.more-list span { color: var(--muted); font-size: 14.5px; line-height: 1.55; }
+@media (max-width: 860px) { .more-list li { grid-template-columns: 1fr; } }

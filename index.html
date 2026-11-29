@@ -10,7 +10,7 @@
   <meta property="og:description" content="Hazard analysis, sensor calibration and quantum computing projects, each with honest limitations.">
   <meta property="og:type" content="website">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/style.css?v=6">
+  <link rel="stylesheet" href="assets/style.css?v=7">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -87,7 +87,7 @@
       <div class="wrap">
         <p class="kicker reveal">Projects</p>
         <h2 class="reveal">Selected public repositories</h2>
-        <p class="sub reveal">Most have a README with results up front, tests, continuous integration and a Limitations section. The last two cards are a physics simulation and a team entry, so judge them by their own READMEs.</p>
+        <p class="sub reveal">Five projects I would point a reviewer to first. Each has a README with results up front, tests, continuous integration and a Limitations section. Smaller and team projects are listed after them.</p>
 
         <div class="cards">
           <article class="card feature reveal">
@@ -198,76 +198,15 @@
             <p class="meta">Least squares, Allan variance, Kalman filtering · MATLAB<span class="stars" data-repo="mems-imu-calibration" title="1 star on GitHub">★ 1</span></p>
             <a class="link" href="https://github.com/Madmaxcoder2612/mems-imu-calibration" rel="noopener">View repository <span aria-hidden="true">→</span></a>
           </article>
-
-          <article class="card reveal">
-            <div class="card-top">
-              <span class="tag">Quantum computing</span>
-              <span class="status">Simulator only</span>
-            </div>
-            <h3>Qiskit first steps: Bell, GHZ and Grover</h3>
-            <p>Three small circuits checked against theory with tests, then run with and without a simple noise model. The noisy run shows why deeper circuits suffer more: Grover drops from 0.949 to 0.774 while Bell barely moves.</p>
-                        <div class="viz" role="group" aria-label="Grover success probability (simulator)">
-              <p class="viz-title">Grover success probability (simulator)</p>
-              <div class="bar-row"><span>Ideal</span><div class="bar"><i style="--w:94.9%"></i></div><b>0.949</b></div>
-              <div class="bar-row"><span>Noisy, illustrative</span><div class="bar warn"><i style="--w:77.4%"></i></div><b>0.774</b></div>
-            </div>
-            <dl class="facts">
-              <div><dt>0.949</dt><dd>Grover success, ideal</dd></div>
-              <div><dt>0.774</dt><dd>Grover success, noisy</dd></div>
-            </dl>
-            <p class="meta">Superposition, entanglement, amplitude amplification · Python, Qiskit<span class="stars" data-repo="qiskit-bell-ghz-grover" hidden></span></p>
-            <a class="link" href="https://github.com/Madmaxcoder2612/qiskit-bell-ghz-grover" rel="noopener">View repository <span aria-hidden="true">→</span></a>
-          </article>
-
-          <article class="card reveal">
-            <div class="card-top">
-              <span class="tag">Quantum computing</span>
-              <span class="status">Simulator only</span>
-            </div>
-            <h3>Qiskit quantum teleportation</h3>
-            <p>Moves a qubit state using an entangled pair and two classical bits. A negative control that skips the corrections lands at a coin flip (about 0.5), which shows the corrections are what make it work. A noise sweep keeps success at 0.886 even at 10% two-qubit error.</p>
-                        <div class="viz" role="group" aria-label="Teleportation success (simulator)">
-              <p class="viz-title">Teleportation success (simulator)</p>
-              <div class="bar-row"><span>With corrections</span><div class="bar"><i style="--w:100%"></i></div><b>1.000</b></div>
-              <div class="bar-row"><span>Without corrections</span><div class="bar warn"><i style="--w:50%"></i></div><b>~0.5</b></div>
-            </div>
-            <dl class="facts">
-              <div><dt>1.000</dt><dd>success, ideal</dd></div>
-              <div><dt>~0.5</dt><dd>without corrections</dd></div>
-            </dl>
-            <p class="meta">Mid-circuit measurement, classical control · Python, Qiskit<span class="stars" data-repo="qiskit-teleportation" hidden></span></p>
-            <a class="link" href="https://github.com/Madmaxcoder2612/qiskit-teleportation" rel="noopener">View repository <span aria-hidden="true">→</span></a>
-          </article>
-
-          <article class="card reveal">
-            <div class="card-top">
-              <span class="tag">Quantum sensing</span>
-              <span class="status">Simulation</span>
-            </div>
-            <h3>NV-centre magnetic sensing: simulation and dashboard</h3>
-            <p>Simulates how nitrogen-vacancy centres in diamond sense a 3-axis magnetic field and studies where that is hard: a spectrum alone cannot tell a field from its mirror images, and near Earth-field strength the dips merge. There is no NV hardware, so every sensor value is an assumption. The plan is to compare against a real MEMS magnetometer once the sensor arrives.</p>
-            <dl class="facts">
-              <div><dt>0.70 µT</dt><dd>median field error at SNR 60</dd></div>
-              <div><dt>9.2 µT</dt><dd>median field error at SNR 6</dd></div>
-            </dl>
-            <p class="meta">ODMR spectrum simulation, fitting · Python<span class="stars" data-repo="nv-sensing-dashboard" hidden></span></p>
-            <a class="link" href="https://github.com/Madmaxcoder2612/nv-sensing-dashboard" rel="noopener">View repository <span aria-hidden="true">→</span></a>
-          </article>
-
-          <article class="card reveal">
-            <div class="card-top">
-              <span class="tag">Team result</span>
-              <span class="status">Team of five</span>
-            </div>
-            <h3>Herding Quantum Cats at Qiskit Fall Fest 2026</h3>
-            <p>Our team entry at the University of Stuttgart event: prepare the cleanest 12-qubit GHZ state and the biggest certifiably entangled one, first on a noisy simulator and then on IBM's real ibm_kingston. The repository holds the notebook, the submission file and the pitch deck. F is a certified lower bound on the fidelity.</p>
-            <dl class="facts">
-              <div><dt>0.913 ± 0.016</dt><dd>cleanest 12-qubit state on ibm_kingston (organizers' baseline 0.599)</dd></div>
-              <div><dt>32 qubits</dt><dd>certified entangled, submitted in time (F = 0.587 ± 0.013)</dd></div>
-            </dl>
-            <p class="meta">Qiskit, IBM hardware · Python · team of five<span class="stars" data-repo="qiskit-fall-fest-2026-quantum-thinkers" hidden></span></p>
-            <a class="link" href="https://github.com/Madmaxcoder2612/qiskit-fall-fest-2026-quantum-thinkers" rel="noopener">View repository <span aria-hidden="true">→</span></a>
-          </article>
+        </div>
+        <div class="more reveal">
+          <p class="more-title">Also on GitHub</p>
+          <ul class="more-list">
+            <li><a href="https://github.com/Madmaxcoder2612/qiskit-bell-ghz-grover" rel="noopener">Qiskit first steps: Bell, GHZ and Grover</a><span>Three small circuits checked against theory, simulator only. Grover success: 0.949 ideal, 0.774 with a noise model.</span></li>
+            <li><a href="https://github.com/Madmaxcoder2612/qiskit-teleportation" rel="noopener">Qiskit quantum teleportation</a><span>Simulator only. Skipping the corrections gives a coin flip (about 0.5), which shows they are what makes it work.</span></li>
+            <li><a href="https://github.com/Madmaxcoder2612/nv-sensing-dashboard" rel="noopener">NV-centre magnetic sensing</a><span>Simulation only, no NV hardware. Median field error 0.70 µT at SNR 60 and 9.2 µT at SNR 6.</span></li>
+            <li><a href="https://github.com/Madmaxcoder2612/qiskit-fall-fest-2026-quantum-thinkers" rel="noopener">Qiskit Fall Fest 2026 (team of five)</a><span>Cleanest 12-qubit GHZ state on IBM's ibm_kingston: fidelity bound 0.913 ± 0.016 against the organizers' baseline 0.599. A 32-qubit entangled state was certified and submitted in time.</span></li>
+          </ul>
         </div>
       </div>
     </section>
@@ -386,6 +325,6 @@
     </div>
   </footer>
 
-  <script src="assets/main.js?v=6" defer></script>
+  <script src="assets/main.js?v=7" defer></script>
 </body>
 </html>
