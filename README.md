@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Status: live](https://img.shields.io/badge/status-in%20progress-orange)](#limitations)
 
-A single-page dark portfolio for a functional safety and robotics job search. It presents four public learning projects with their headline numbers, the standards being studied, and a clear line between what is used and what is still being learned.
+A single-page dark portfolio for a functional safety and robotics job search. It presents a set of public learning projects with their headline numbers, the standards being studied, and a clear line between what is used and what is still being learned.
 
 There is no framework, no build step and no dependencies. The whole site is one HTML file, one stylesheet and one script, so it loads fast and cannot break on an `npm install`.
 

@@ -48,7 +48,7 @@
         <ul class="stats reveal" aria-label="At a glance">
           <li><strong data-count="12">12</strong><span>hazards analysed in a cobot cell</span></li>
           <li><strong data-count="20">20</strong><span>safety requirements, each with a test</span></li>
-          <li><strong data-count="4">4</strong><span>public repos with CI</span></li>
+          <li><strong data-count="8">8</strong><span>public project repos with CI</span></li>
         </ul>
         </div>
         <aside class="nameplate reveal" aria-label="Document control">
@@ -56,8 +56,8 @@
           <dl>
             <div><dt>Name</dt><dd>Abhishek Vijay Potekar</dd></div>
             <div><dt>Focus</dt><dd>Functional safety, robotics</dd></div>
-            <div><dt>Status</dt><dd>Learning. All projects public.</dd></div>
-            <div><dt>Revision</dt><dd>A, November 2026</dd></div>
+            <div><dt>Status</dt><dd>Learning. Project repos public.</dd></div>
+            <div><dt>Revision</dt><dd>B, November 2026</dd></div>
             <div><dt>Contact</dt><dd><a href="#contact">Contact section</a></dd></div>
           </dl>
         </aside>
@@ -77,7 +77,7 @@
         <div class="prose reveal">
           <p>I'm a master's student moving into functional safety and robotics. My background is in sensors, estimation and simulation, and I'm now learning the safety lifecycle that sits around machines that work next to people.</p>
           <p>I'm at the start of that road, and the projects below show it: every one is a learning project, labelled as such, with its assumptions and limitations written down. I'd rather show a small chain that is traceable and checked than a big claim I can't back up.</p>
-          <p>Open source: in 2020 a small tutorial article of mine was merged into the LoginRadius engineering portal (<a href="https://github.com/LoginRadius/engineering-portal/pull/414" rel="noopener noreferrer">pull request #414</a>).</p>
+          <p>Open source: in 2020 a small tutorial article of mine was merged into the LoginRadius engineering portal (<a href="https://github.com/LoginRadius/engineering-portal/pull/414" rel="noopener noreferrer">pull request #414</a>). In 2026 I released <a href="https://pypi.org/project/filter2c/" rel="noopener">filter2c</a> on PyPI, and its listing in the Arduino library registry was merged (<a href="https://github.com/arduino/library-registry/pull/9745" rel="noopener">pull request #9745</a>).</p>
         </div>
       </div>
     </section>
@@ -86,8 +86,8 @@
     <section class="section" id="projects">
       <div class="wrap">
         <p class="kicker reveal">Projects</p>
-        <h2 class="reveal">Four public repositories</h2>
-        <p class="sub reveal">Each one has a README with results up front, tests or a checking script, continuous integration, and a Limitations section.</p>
+        <h2 class="reveal">Selected public repositories</h2>
+        <p class="sub reveal">Most have a README with results up front, tests, continuous integration and a Limitations section. The last two cards are a physics simulation and a team entry, so judge them by their own READMEs.</p>
 
         <div class="cards">
           <article class="card feature reveal">
@@ -110,6 +110,73 @@
             </dl>
             <p class="meta">HARA, ISO 13849-1 risk graph, traceability matrix · Python<span class="stars" data-repo="cobot-hara-safety-concept" hidden></span></p>
             <a class="link" href="https://github.com/Madmaxcoder2612/cobot-hara-safety-concept" rel="noopener">View repository <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-top">
+              <span class="tag">Functional safety · embedded C</span>
+              <span class="status">Early stage</span>
+            </div>
+            <h3>RA0E3 safety monitor on a 16 KB microcontroller</h3>
+            <p>A blinking LED "actuator" supervised by safety mechanisms on the Renesas FPB-RA0E3 board, starting from a hazard written in my own words and growing one mechanism at a time, each with a test and a failure-mode entry. <strong>Honest status:</strong> the mechanisms are written and tested on a PC. Nothing safety-related runs on the board yet, and the watchdog is not built. Not certified.</p>
+            <div class="viz" role="group" aria-label="Progress of the RA0E3 safety monitor, from its README">
+              <p class="viz-title">Progress, from the README</p>
+              <ul class="steps">
+                <li class="done">Hazard H-01 written, first requirement drafted</li>
+                <li class="done">Flash CRC check, protected variable and safety core written, 124 host checks pass</li>
+                <li class="open">Watchdog, program-flow check, stack canary</li>
+                <li class="open">Running on the board</li>
+              </ul>
+            </div>
+            <dl class="facts">
+              <div><dt>124</dt><dd>checks, run on a PC</dd></div>
+              <div><dt>3</dt><dd>mechanisms written</dd></div>
+              <div><dt>0</dt><dd>running on the board yet</dd></div>
+            </dl>
+            <p class="meta">IEC 61508 and IEC 60730 patterns, C99 · Renesas Cortex-M23<span class="stars" data-repo="ra0e3-safety-monitor" hidden></span></p>
+            <a class="link" href="https://github.com/Madmaxcoder2612/ra0e3-safety-monitor" rel="noopener">View repository <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-top">
+              <span class="tag">Open source library</span>
+              <span class="status">Early alpha</span>
+            </div>
+            <h3>filter2c: SciPy filter design to verified C code</h3>
+            <p>Design a digital filter in Python with SciPy and get C code for a microcontroller, plus proof: the generated code is compiled, run on a test signal and compared with SciPy, and the tool says when 32-bit float is not precise enough. Released on PyPI (version 0.2.0) and in the Arduino Library Manager. Tried on one ESP32-S3 board, where a 50 Hz mains-hum demo ran live.</p>
+            <div class="viz" role="group" aria-label="Float32 error against the 1e-4 limit (a full bar means the limit is reached)">
+              <p class="viz-title">Float32 error against the 1e-4 limit (a full bar means the limit is reached)</p>
+              <div class="bar-row"><span>40 Hz cutoff</span><div class="bar"><i style="--w:4.3%"></i></div><b>4.3e-06</b></div>
+              <div class="bar-row"><span>5 Hz cutoff</span><div class="bar warn"><i style="--w:100%"></i></div><b>1.1e-04</b></div>
+            </div>
+            <dl class="facts">
+              <div><dt>2.8e-06</dt><dd>error vs SciPy on a real ESP32-S3, of the peak</dd></div>
+              <div><dt>43</dt><dd>cycles per sample (float)</dd></div>
+              <div><dt>~36 dB</dt><dd>hum reduction, read from a screenshot</dd></div>
+            </dl>
+            <p class="meta">SciPy, C, Arduino · Python<span class="stars" data-repo="filter2c" hidden></span></p>
+            <a class="link" href="https://github.com/Madmaxcoder2612/filter2c" rel="noopener">View repository <span aria-hidden="true">→</span></a>
+            <a class="link" href="https://pypi.org/project/filter2c/" rel="noopener">On PyPI <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-top">
+              <span class="tag">Safety-minded ML</span>
+              <span class="status">Hackathon project</span>
+            </div>
+            <h3>SafeBeat: a heart-rhythm screener that knows when not to trust itself</h3>
+            <p>Puts a signal-quality gate and a "can't tell" rule in front of a simple rhythm classifier, with a browser lab where you damage an ECG using sliders and watch a naive model keep answering while SafeBeat holds back. Safety has a price: on light movement it answers only 37% of windows. A teaching demo on synthetic signals, <strong>not a medical device</strong>.</p>
+            <div class="viz" role="group" aria-label="Wrong answers when the electrode lifts off (synthetic ECG, 30 unseen test people)">
+              <p class="viz-title">Wrong answers when the electrode lifts off (synthetic ECG, 30 unseen test people)</p>
+              <div class="bar-row"><span>Naive model</span><div class="bar warn"><i style="--w:48%"></i></div><b>37–48%</b></div>
+              <div class="bar-row"><span>SafeBeat</span><div class="bar"><i style="--w:0%"></i></div><b>0%</b></div>
+            </div>
+            <dl class="facts">
+              <div><dt>0.5%</dt><dd>wrong on clean signals (naive: 3.3%)</dd></div>
+              <div><dt>93%</dt><dd>of clean windows answered</dd></div>
+            </dl>
+            <p class="meta">Quality gate, conformal "can't tell" rule · Python, browser lab<span class="stars" data-repo="safebeat" hidden></span></p>
+            <a class="link" href="https://github.com/Madmaxcoder2612/safebeat" rel="noopener">View repository <span aria-hidden="true">→</span></a>
           </article>
 
           <article class="card reveal">
@@ -170,6 +237,36 @@
             </dl>
             <p class="meta">Mid-circuit measurement, classical control · Python, Qiskit<span class="stars" data-repo="qiskit-teleportation" hidden></span></p>
             <a class="link" href="https://github.com/Madmaxcoder2612/qiskit-teleportation" rel="noopener">View repository <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-top">
+              <span class="tag">Quantum sensing</span>
+              <span class="status">Simulation</span>
+            </div>
+            <h3>NV-centre magnetic sensing: simulation and dashboard</h3>
+            <p>Simulates how nitrogen-vacancy centres in diamond sense a 3-axis magnetic field and studies where that is hard: a spectrum alone cannot tell a field from its mirror images, and near Earth-field strength the dips merge. There is no NV hardware, so every sensor value is an assumption. The plan is to compare against a real MEMS magnetometer once the sensor arrives.</p>
+            <dl class="facts">
+              <div><dt>0.70 µT</dt><dd>median field error at SNR 60</dd></div>
+              <div><dt>9.2 µT</dt><dd>median field error at SNR 6</dd></div>
+            </dl>
+            <p class="meta">ODMR spectrum simulation, fitting · Python<span class="stars" data-repo="nv-sensing-dashboard" hidden></span></p>
+            <a class="link" href="https://github.com/Madmaxcoder2612/nv-sensing-dashboard" rel="noopener">View repository <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-top">
+              <span class="tag">Team result</span>
+              <span class="status">Team of five</span>
+            </div>
+            <h3>Herding Quantum Cats at Qiskit Fall Fest 2026</h3>
+            <p>Our team entry at the University of Stuttgart event: prepare the cleanest 12-qubit GHZ state and the biggest certifiably entangled one, first on a noisy simulator and then on IBM's real ibm_kingston. The repository holds the notebook, the submission file and the pitch deck. F is a certified lower bound on the fidelity.</p>
+            <dl class="facts">
+              <div><dt>0.913 ± 0.016</dt><dd>cleanest 12-qubit state on ibm_kingston (organizers' baseline 0.599)</dd></div>
+              <div><dt>32 qubits</dt><dd>certified entangled, submitted in time (F = 0.587 ± 0.013)</dd></div>
+            </dl>
+            <p class="meta">Qiskit, IBM hardware · Python · team of five<span class="stars" data-repo="qiskit-fall-fest-2026-quantum-thinkers" hidden></span></p>
+            <a class="link" href="https://github.com/Madmaxcoder2612/qiskit-fall-fest-2026-quantum-thinkers" rel="noopener">View repository <span aria-hidden="true">→</span></a>
           </article>
         </div>
       </div>
@@ -285,10 +382,10 @@
   <footer class="footer">
     <div class="wrap">
       <p>© 2026 Abhishek Vijay Potekar. Source on <a href="https://github.com/Madmaxcoder2612" rel="noopener">GitHub</a>.</p>
-      <p>Doc. AVP-PORTFOLIO, Rev A</p>
+      <p>Doc. AVP-PORTFOLIO, Rev B</p>
     </div>
   </footer>
 
-  <script src="assets/main.js?v=5" defer></script>
+  <script src="assets/main.js?v=6" defer></script>
 </body>
 </html>
